@@ -1,0 +1,16 @@
+{
+  "name": "happyday",
+  "version": "1.0.0",
+  "description": "Set and attain goals day after day",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "web-push": "^4.0.0"
+  }
+}

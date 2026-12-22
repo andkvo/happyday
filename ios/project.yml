@@ -1,0 +1,21 @@
+name: Happyday
+options:
+  bundleIdPrefix: com.happyday
+  deploymentTarget:
+    iOS: "16.4"
+targets:
+  Happyday:
+    type: application
+    platform: iOS
+    sources: [Happyday]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.happyday.app
+        SWIFT_VERSION: "5.0"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Happyday
+        INFOPLIST_KEY_HAPPYDAY_URL: "$(HAPPYDAY_URL)"
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        HAPPYDAY_URL: ""

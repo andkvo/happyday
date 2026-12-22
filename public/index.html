@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f8f4">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Happyday — a little better, every day</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Happyday home"><span class="brand-icon">✳</span> happyday<span class="brand-dot">.</span></a>
+      <div class="sidebar-label">YOUR SPACE</div>
+      <nav class="navigation" aria-label="Main navigation">
+        <button class="nav-item active" data-scroll="today"><span>▦</span> Today <i></i></button>
+        <button class="nav-item" data-scroll="habits"><span>☷</span> My program</button>
+        <button class="nav-item" data-scroll="progress"><span>▥</span> My progress</button>
+        <button class="nav-item" data-scroll="friends"><span>♧</span> Accountability</button>
+      </nav>
+      <div class="side-bottom">
+        <div class="side-sun">✳</div>
+        <strong>Good things take time.</strong>
+        <p>Small steps add up to something wonderful.</p>
+        <span>YOU'VE GOT THIS <b>↗</b></span>
+      </div>
+      <div class="side-footer"><span class="avatar small">Y</span><div><b>Your journey</b><small>One day at a time</small></div><span class="side-more">···</span></div>
+    </aside>
+
+    <main>
+      <header class="topbar"><div><span class="topbar-mobile">✳ happyday<span>.</span></span><span class="breadcrumb">My space <span>/</span> <b>Today</b></span></div><button class="icon-button" id="open-reminders" aria-label="Reminder settings">♧<span class="notification-dot"></span></button><span class="avatar top-avatar">Y</span></header>
+      <div class="content" id="today">
+        <div class="heading-row">
+          <div><div class="eyebrow"><span class="sparkle">✳</span> YOUR DAILY RESET</div><h1>A little better, every day<span>.</span></h1><p class="subtitle">Build the habits that make you feel like you.</p></div>
+          <button class="button button-outline" id="edit-program"><span>+</span> Edit my program</button>
+        </div>
+
+        <section class="hero">
+          <div class="hero-copy"><div class="hero-kicker">A FRESH START, EVERY DAY <span>✦</span></div><h2>Make today<br><em>a happy day.</em></h2><p>Big changes start with the little things you do today. Let's make it a good one.</p><a href="#habits" class="hero-link">Let's do this <span>↗</span></a></div>
+          <div class="hero-art" aria-hidden="true"><div class="art-rays">✳</div><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-sun"><span>• &nbsp; •</span><div>⌣</div></div><div class="art-flower flower-one">✿</div><div class="art-flower flower-two">✽</div><div class="art-sparkle">✦</div><div class="art-ground"></div></div>
+          <div class="hero-index">01 / 01</div>
+        </section>
+
+        <div class="section-heading overview-heading"><div><div class="eyebrow muted">YOUR DAILY OVERVIEW</div><h2>Here's to showing up <span>✳</span></h2></div><div class="today-pill"><span>●</span> <span id="today-date"></span></div></div>
+        <div class="dashboard-grid">
+          <section class="card checklist-card" id="habits">
+            <div class="card-header"><div><div class="card-icon green-icon">✓</div><h3>Today's checklist</h3><p>Little promises to yourself.</p></div><span class="count-pill" id="count-pill">0 / 0 done</span></div>
+            <div class="habit-list" id="habit-list"></div>
+            <button class="add-habit" id="add-habit"><span>+</span> Add a habit <b>↗</b></button>
+          </section>
+          <div class="right-column">
+            <section class="card progress-card">
+              <div><div class="card-icon yellow-icon">✳</div><h3>Daily progress</h3><p>Every check counts.</p><div class="progress-message" id="progress-message">A fresh start awaits.</div><span class="tiny-label">KEEP GOING, YOU'RE DOING GREAT <span>↗</span></span></div>
+              <div class="progress-ring" id="progress-ring"><div><strong id="percent">0%</strong><span>COMPLETE</span></div></div>
+            </section>
+            <section class="card streak-card"><div class="streak-top"><div><div class="card-icon peach-icon">♨</div><h3>Your streak</h3><p>Consistency looks good on you.</p></div><span class="streak-decoration">✺</span></div><div class="streak-number"><strong id="streak-count">0</strong><span>day streak <small>and counting!</small></span></div><div class="streak-footer"><span>✦</span> One day at a time. You've got this.</div></section>
+          </div>
+        </div>
+
+        <div class="lower-grid">
+          <section class="card week-card" id="progress"><div class="section-card-heading"><div><div class="eyebrow muted">THE BIGGER PICTURE</div><h3>A week of showing up</h3><p>Every little step is worth celebrating.</p></div><span class="outline-icon">↗</span></div><div class="week-days" id="week-days"></div><div class="week-caption"><span><i></i> All habits completed</span><span>Progress, not perfection ✳</span></div></section>
+          <section class="card friends-card" id="friends"><div class="section-card-heading"><div><div class="eyebrow muted">BETTER TOGETHER</div><h3>A little accountability</h3><p>Good habits are better with friends.</p></div><span class="outline-icon">♡</span></div><div id="friends-content"></div></section>
+        </div>
+        <footer>MADE FOR YOUR EVERY DAY <span>✳</span> <div>One day at a time, always.</div></footer>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="habit-dialog"><form id="habit-form"><div class="dialog-heading"><div><div class="eyebrow muted">YOUR PROGRAM</div><h2 id="habit-dialog-title">Add a little promise</h2></div><button type="button" class="close-dialog" aria-label="Close">×</button></div><p>Choose something meaningful and make it your own.</p><label>Habit name<input name="name" maxlength="60" required placeholder="e.g. Take my supplements"></label><label>Details <span>(optional)</span><input name="detail" maxlength="80" placeholder="e.g. With breakfast"></label><label>Repeat on</label><div class="day-selector" id="habit-days"></div><div class="form-actions"><button type="button" class="button button-outline" id="delete-habit" hidden>Delete</button><button type="button" class="button button-outline close-dialog">Cancel</button><button class="button button-primary">Save habit ↗</button></div></form></dialog>
+  <dialog id="reminder-dialog"><form id="reminder-form"><div class="dialog-heading"><div><div class="eyebrow muted">A GENTLE NUDGE</div><h2>Reminder settings</h2></div><button type="button" class="close-dialog" aria-label="Close">×</button></div><p>Pick a time and days for a little reminder to check in.</p><label>Reminder time<input name="time" type="time" value="09:00" required></label><label>Repeat on</label><div class="day-selector" id="reminder-days"></div><p class="form-note">On iPhone, add Happyday to your Home Screen and open it there to enable notifications. Push requires HTTPS.</p><div class="form-actions"><button type="button" class="button button-outline" id="disable-reminders">Turn off</button><button class="button button-primary">Enable reminder ↗</button></div><div class="form-status" id="reminder-status" role="status"></div></form></dialog>
+  <dialog id="friends-dialog"><form id="friends-form"><div class="dialog-heading"><div><div class="eyebrow muted">BETTER TOGETHER</div><h2 id="friends-dialog-title">Start a circle</h2></div><button type="button" class="close-dialog" aria-label="Close">×</button></div><p>Share your daily progress and cheer each other on.</p><label>Your name<input name="name" maxlength="40" required placeholder="What should friends call you?"></label><p class="form-note">Anyone with your private invite link can see the names and progress in your circle. Habit details stay on your device.</p><div class="form-actions"><button type="button" class="button button-outline close-dialog">Cancel</button><button class="button button-primary" id="friends-submit">Create circle ↗</button></div><div class="form-status" id="friends-status" role="status"></div></form></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

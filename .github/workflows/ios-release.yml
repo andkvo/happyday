@@ -1,0 +1,27 @@
+name: Build iPhone app
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: cd ios && xcodegen generate
+      - name: Build unsigned iPhone app
+        env:
+          HAPPYDAY_URL: ${{ vars.HAPPYDAY_URL }}
+        run: |
+          test -n "$HAPPYDAY_URL" || { echo "Set the HAPPYDAY_URL repository variable to your HTTPS server URL."; exit 1; }
+          xcodebuild -project ios/Happyday.xcodeproj -scheme Happyday -configuration Release -sdk iphoneos -derivedDataPath "$RUNNER_TEMP/build" CODE_SIGNING_ALLOWED=NO "HAPPYDAY_URL=$HAPPYDAY_URL" build
+          ditto -c -k --keepParent "$RUNNER_TEMP/build/Build/Products/Release-iphoneos/Happyday.app" "$RUNNER_TEMP/Happyday-unsigned.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Happyday-unsigned
+          path: ${{ runner.temp }}/Happyday-unsigned.zip
