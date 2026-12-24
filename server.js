@@ -129,8 +129,8 @@ const files = {
   '/icon.svg': ['icon.svg', 'image/svg+xml']
 };
 http.createServer(async (req, res) => {
-  const url = new URL(req.url, 'http://localhost');
   try {
+    const url = new URL(req.url, 'http://localhost');
     if (url.pathname.startsWith('/api/')) return await api(req, res, url);
     const file = files[url.pathname];
     if (!file || req.method !== 'GET') return json(res, 404, { error: 'Not found' });

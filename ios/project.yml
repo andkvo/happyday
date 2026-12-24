@@ -15,7 +15,7 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: Happyday
-        INFOPLIST_KEY_HAPPYDAY_URL: "$(HAPPYDAY_URL)"
+        INFOPLIST_FILE: Happyday/Info.plist
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         TARGETED_DEVICE_FAMILY: "1"
         HAPPYDAY_URL: ""
