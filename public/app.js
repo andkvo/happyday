@@ -169,11 +169,24 @@ async function syncProgress() {
   try { await post(`/api/rooms/${data.circle.room}/progress`, { token: data.circle.token, progress: progress() }); await renderFriends(); }
   catch { $('#friends-content').innerHTML = '<div class="empty-state">Couldn’t load your circle. Please check your connection.</div>'; }
 }
+function openCircleDialog(mode) {
+  if (mode !== 'link') joining = null;
+  $('#friends-dialog-title').textContent = mode === 'start' ? 'Start a circle' : 'Join a circle';
+  $('#friends-submit').textContent = mode === 'start' ? 'Create circle ↗' : 'Join circle ↗';
+  $('#invite-field').hidden = mode !== 'paste';
+  const invite = $('#friends-form').elements.invite;
+  invite.required = mode === 'paste'; invite.value = '';
+  $('#friends-status').textContent = '';
+  $('#friends-dialog').showModal();
+}
+// Accepts a full invite link, a shared message containing one, or the bare circle code.
+const inviteRoom = text => text.trim().match(/(?:[?&]join=|^)([A-Za-z0-9_-]{32})(?![A-Za-z0-9_-])/)?.[1];
 async function renderFriends() {
   const container = $('#friends-content');
   if (!data.circle) {
-    container.innerHTML = '<div class="friend-invite"><div class="friend-avatars"><span class="friend-avatar">Y</span><span class="friend-avatar">☺</span><span class="friend-avatar">✳</span></div><p>A little encouragement goes a long way.<br>Invite a friend along for the journey.</p></div><button class="friend-button" id="start-circle">Start a circle <span>↗</span></button>';
-    $('#start-circle').onclick = () => { joining = null; $('#friends-dialog-title').textContent = 'Start a circle'; $('#friends-submit').textContent = 'Create circle ↗'; $('#friends-dialog').showModal(); };
+    container.innerHTML = '<div class="friend-invite"><div class="friend-avatars"><span class="friend-avatar">Y</span><span class="friend-avatar">☺</span><span class="friend-avatar">✳</span></div><p>A little encouragement goes a long way.<br>Invite a friend along for the journey.</p></div><div class="friend-actions"><button class="friend-button" id="start-circle">Start a circle <span>↗</span></button><button class="friend-button" id="join-circle">Join with an invite link <span>↗</span></button></div>';
+    $('#start-circle').onclick = () => openCircleDialog('start');
+    $('#join-circle').onclick = () => openCircleDialog('paste');
     return;
   }
   try {
@@ -194,15 +207,18 @@ async function renderFriends() {
 }
 $('#friends-form').onsubmit = async event => {
   event.preventDefault(); const name = event.target.elements.name.value.trim(); if (!name) return;
+  const pasting = !$('#invite-field').hidden;
+  const target = pasting ? inviteRoom(event.target.elements.invite.value) : joining;
+  if (pasting && !target) return $('#friends-status').textContent = 'That doesn’t look like an invite link.';
   try {
-    const result = joining ? await post(`/api/rooms/${joining}/join`, { name, progress: progress() }) : await post('/api/rooms', { name, progress: progress() });
-    data.circle = { room: joining || result.room, token: result.token }; save(); joining = null;
+    const result = target ? await post(`/api/rooms/${target}/join`, { name, progress: progress() }) : await post('/api/rooms', { name, progress: progress() });
+    data.circle = { room: target || result.room, token: result.token }; save(); joining = null;
     history.replaceState(null, '', '/'); $('#friends-dialog').close(); renderFriends(); showToast('Your circle is ready.');
-  } catch (error) { $('#friends-status').textContent = error.message; }
+  } catch (error) { $('#friends-status').textContent = error.message === 'Not found' ? 'That circle no longer exists.' : error.message; }
 };
 render(); renderFriends();
 if (joining && /^[A-Za-z0-9_-]{32}$/.test(joining) && joining !== data.circle?.room) {
-  $('#friends-dialog-title').textContent = 'Join a circle'; $('#friends-submit').textContent = 'Join circle ↗'; $('#friends-dialog').showModal();
+  openCircleDialog('link');
 }
 if ('serviceWorker' in navigator && !window.webkit?.messageHandlers?.reminders) navigator.serviceWorker.register('/sw.js').catch(() => {});
 setInterval(() => { render(); syncProgress(); }, 60000);
